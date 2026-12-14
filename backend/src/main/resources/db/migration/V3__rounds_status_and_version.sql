@@ -1,0 +1,9 @@
+ALTER TABLE daret_group
+    ADD COLUMN version BIGINT NOT NULL DEFAULT 0;
+
+ALTER TABLE round
+    ALTER COLUMN status SET DEFAULT 'UPCOMING';
+
+UPDATE round
+SET status = 'UPCOMING'
+WHERE status = 'PENDING';

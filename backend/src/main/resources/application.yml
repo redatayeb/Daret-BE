@@ -1,0 +1,60 @@
+spring:
+  application:
+    name: daretbe
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:daret_db}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:123456}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+daret:
+  storage:
+    type: ${STORAGE_TYPE:local}
+    base-path: ${STORAGE_BASE_PATH:./uploads/proofs}
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+app:
+  cors:
+    allowed-origins:
+      - ${CORS_ALLOWED_ORIGIN:http://localhost:4200}
+  jwt:
+    # Base64-encoded 256-bit key for local dev; override via JWT_SECRET in prod
+    secret: ${JWT_SECRET:ZGFyZXQtZGV2LWp3dC1zZWNyZXQta2V5LWNoYW5nZS1pbi1wcm9kdWN0aW9uLTIwMjY=}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  notifications:
+    reminder-cron: ${REMINDER_CRON:0 0 9 * * *}
